@@ -16,10 +16,14 @@ on one specific machine and model, without silently changing what the model says
 
 ## Using it
 
-- **Claude (apps, Claude Code):** add this folder as a skill (or upload the packaged `.skill` file where you manage
-  skills). It triggers when you ask to speed up, tune, profile or benchmark an inference engine.
+- **Claude (apps, Claude Code):** upload `dist/llm-inference-tuning.skill` where you manage skills, or add this folder
+  as a skill. It triggers when you ask to speed up, tune, profile or benchmark an inference engine.
 - **Any other LLM:** give it `SKILL.md` as a system prompt or first message, let it read `references/` when the skill
   points there, and let it run `scripts/` in an environment it can execute in.
+
+## License
+
+MIT, see `LICENSE`.
 
 ## Origin
 
@@ -33,4 +37,5 @@ there describe that machine only.
 
 一套让 AI 助手（或你自己）按测量一步步把本机大模型推理引擎调快、同时不悄悄改变模型输出的方法：先定正确性标准，A-B-A
 交替测速，算物理下限，找瓶颈，估上限，先调配置再改内核，有损设置只做开关，并把每一次收益和每一个死胡同都记进开发日志。
-`scripts/` 里的 4 个工具只依赖 Python 标准库，任何机器都能用。用法见上文 “Using it”。
+`scripts/` 里的 4 个工具只依赖 Python 标准库，任何机器都能用。Claude 可以直接上传 `dist/llm-inference-tuning.skill`；
+其他 LLM 的用法见上文 “Using it”。MIT 许可证。
